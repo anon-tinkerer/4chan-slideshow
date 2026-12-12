@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Content Slideshow",
+  "version": "1.0.0",
+  "description": "Click the toolbar button to watch this page's images and videos as a fullscreen slideshow.",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icon.png",
+    "32": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+  "action": {
+    "default_title": "Start slideshow",
+    "default_icon": "icon.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["activeTab", "scripting", "storage", "downloads"],
+  "host_permissions": ["https://turbo.cr/*", "https://bunkr.cr/*", "https://*.cdn.cr/*"],
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  }
+}

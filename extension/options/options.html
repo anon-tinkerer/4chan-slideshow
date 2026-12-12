@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Slideshow settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Slideshow settings</h1>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </header>
+
+      <section>
+        <h2>Playback</h2>
+
+        <div class="field">
+          <label for="imageSeconds">Seconds per image</label>
+          <input type="number" id="imageSeconds" min="1" max="600" step="0.5" />
+        </div>
+
+        <fieldset class="field">
+          <legend>When a video ends</legend>
+          <div class="choices">
+            <label><input type="radio" name="videoEnd" value="next" /> Go to the next item</label>
+            <label><input type="radio" name="videoEnd" value="loop" /> Play it again</label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="defaultFilter">Start with</label>
+          <select id="defaultFilter">
+            <option value="all">Images and videos</option>
+            <option value="image">Images only</option>
+            <option value="video">Videos only</option>
+          </select>
+        </div>
+
+        <fieldset class="field">
+          <legend>Control bar</legend>
+          <div class="choices">
+            <label><input type="radio" name="controlBar" value="auto" /> Show it at the start and when I press a key, then fade it out</label>
+            <label><input type="radio" name="controlBar" value="hidden" /> Keep it hidden until I move the mouse or click</label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <span class="label">Volume</span>
+          <div>
+            <output id="volume"></output>
+            <p class="hint">Saved on its own whenever you change the volume during a video.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Keys</h2>
+        <p class="hint">Click a key, then press the one you want. Backspace removes it. Clicking the picture or video always pauses or resumes it.</p>
+        <table id="hotkeys"></table>
+        <button type="button" id="resetKeys" class="secondary">Reset keys</button>
+      </section>
+    </main>
+    <script src="../shared/settings.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>
