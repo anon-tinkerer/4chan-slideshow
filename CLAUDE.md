@@ -52,6 +52,10 @@ extension/
    address expires, so the viewer asks for it (`hosted-video` message → `background.js`, which runs the host's
    `findFile`; only it may read the hosts) while preloading or when showing it, and keeps it in `item.file`
    for an hour. When a host moves to a new domain, update its rule and `host_permissions` together.
+   A site with `listFiles` (gofile) isn't a thread: on the live page that function's list replaces the search, and
+   `findNextPage`/`findPrevPage` return null. gofile's rule opens, reads and closes the Preview of each file, all
+   before the browser draws. Its API is Premium-only and its website signs its requests; don't copy that signature
+   (it gets around their block, and a wrong one bans the user's IP for an hour), so gofile links in threads aren't played.
 5. At the last matching item, `viewer.loadMore()` asks `CS.PageLoader` for the next page (same origin, user's cookies),
    appends its items, and keeps going until something matches the filter or `EMPTY_PAGES_LIMIT` pages pass.
    Outcomes: found, end, limit, error, aborted. Non-found outcomes are cached in `lastOutcome` until the user acts.

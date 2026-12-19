@@ -115,6 +115,7 @@
   // { url, guessed } or null. Only pages on the same site, never the page itself.
   function findPage(doc, pageUrl, dir) {
     const site = CS.siteFor(pageUrl);
+    if (site.listFiles) return null; // not a thread: its other pages can't be read in the background
     const base = CS.baseUrlOf(doc, pageUrl);
     const here = new URL(pageUrl);
     const herePage = CS.stripHash(here.href);

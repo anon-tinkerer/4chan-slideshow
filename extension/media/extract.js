@@ -224,7 +224,7 @@
     const items = [];
     let duplicates = 0;
 
-    const add = (url, type, el, hosted = null) => {
+    const add = (url, type, el, hosted = null, name = null) => {
       const key = dedupeKey(url, site);
       if (seen.has(key)) {
         duplicates++;
@@ -237,13 +237,24 @@
         type,
         page,
         anchor: post?.anchor || null,
-        name: site.fileName?.(el) || null,
+        name: name || site.fileName?.(el) || null,
         hosted, // { host, id } for a video on a video host; the file's address is asked for later
         el: live ? el : null,
         postEl: live ? post?.el || null : null,
       });
     };
     const cover = (el) => el.querySelectorAll('img, video').forEach((media) => covered.add(media));
+
+    // A site that lists its own files (gofile): those are all there is, the rest of the page is thumbnails.
+    const listed = live ? site.listFiles?.(doc) : null;
+    if (listed) {
+      for (const file of listed) {
+        const url = CS.resolveUrl(file.url, base);
+        if (url) add(url, file.type, file.el, null, file.name);
+      }
+      items.duplicates = duplicates;
+      return items;
+    }
 
     for (const el of doc.querySelectorAll(query)) {
       if (covered.has(el) || (skip.inside && el.closest(skip.inside))) continue;

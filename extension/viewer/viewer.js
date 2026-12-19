@@ -8,7 +8,6 @@
   const PRELOAD_BEHIND = 1; // …and before it. Everything else is released, so big threads stay light.
   const EMPTY_PAGES_LIMIT = 5; // stop after this many pages in a row with nothing matching the filter
   const BROKEN_SKIP_MS = 1500;
-  const SKIP_SECONDS = 10; // Z / X
   const SPEED_STEP = 0.1; // S / D, like Video Speed Controller
   const MIN_SPEED = 0.1;
   const MAX_SPEED = 16;
@@ -840,9 +839,9 @@
         case 'volumeDown':
           return this.setVolume(this.settings.volume - 0.1, true);
         case 'back10':
-          return this.skip(-SKIP_SECONDS);
+          return this.skip(-this.settings.skipSeconds);
         case 'forward10':
-          return this.skip(SKIP_SECONDS);
+          return this.skip(this.settings.skipSeconds);
         case 'slower':
           return this.setSpeed(this.speed - SPEED_STEP);
         case 'faster':

@@ -21,7 +21,9 @@
   }
 
   function render() {
-    if (document.activeElement !== $('imageSeconds')) $('imageSeconds').value = settings.imageSeconds;
+    for (const name of ['imageSeconds', 'skipSeconds']) {
+      if (document.activeElement !== $(name)) $(name).value = settings[name];
+    }
     for (const name of ['videoEnd', 'controlBar']) {
       for (const radio of document.querySelectorAll(`input[name="${name}"]`)) radio.checked = radio.value === settings[name];
     }
@@ -56,11 +58,13 @@
     $('hotkeys').replaceChildren(...rows);
   }
 
-  $('imageSeconds').addEventListener('change', (event) => {
-    const seconds = Math.min(600, Math.max(1, parseFloat(event.target.value) || CS.DEFAULT_SETTINGS.imageSeconds));
-    event.target.value = seconds;
-    save({ imageSeconds: seconds });
-  });
+  for (const name of ['imageSeconds', 'skipSeconds']) {
+    $(name).addEventListener('change', (event) => {
+      const seconds = Math.min(600, Math.max(1, parseFloat(event.target.value) || CS.DEFAULT_SETTINGS[name]));
+      event.target.value = seconds;
+      save({ [name]: seconds });
+    });
+  }
 
   for (const radio of document.querySelectorAll('input[name="videoEnd"], input[name="controlBar"]')) {
     radio.addEventListener('change', () => save({ [radio.name]: radio.value }));

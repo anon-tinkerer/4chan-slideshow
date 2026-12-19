@@ -9,7 +9,8 @@ One click on the toolbar button and it plays through the whole thread, page afte
 - Keeps going into the thread's next pages by itself. On 4chan it picks up new posts and then starts over.
 - Images only, videos only, or both.
 - Plays turbo.cr videos embedded in posts and links to bunkr videos, like any other video.
-- Works from the keyboard: pause, volume, ±10 seconds, playback speed. Download and "jump to the post" can get keys too.
+- Works on gofile folders: open the folder, then click the button.
+- Works from the keyboard: pause, volume, skipping back and forward, playback speed. Download and "jump to the post" can get keys too.
 - Closing and reopening continues where you were (until you reload the page).
 
 ## Install
@@ -42,6 +43,8 @@ Click the button again, press **Esc**, or use the **✕** button to close it. Th
   to page 1. "Restart from the first item" then starts from the earliest page you went back to.
 - Closing remembers where you were (and the filter). Opening the slideshow again on the same page continues there,
   loading the thread's pages on the way if needed. Reloading the page starts again from the first item.
+- On a gofile folder it plays the folder's pictures and videos, in the order gofile lists them. Gofile shows 100 files
+  at a time: for the rest, go to the folder's next page and click the button again. Subfolders aren't included.
 - A file that can't be shown is skipped, and the message says why.
 - If the page has no images or videos, nothing opens and the button shows **0** for a few seconds.
   On sites where it doesn't work well (Reddit, Twitch) the button does nothing and shows **OFF**.
@@ -55,7 +58,7 @@ Click the button again, press **Esc**, or use the **✕** button to close it. Th
 | Enter | Fullscreen on / off |
 | M | Mute on / off (for this slideshow) |
 | ↑ / ↓ | Volume |
-| Z / X | Video: back / forward 10 seconds |
+| Z / X | Video: back / forward 5 seconds (the settings can change how far) |
 | S / D | Video: slower / faster (the speed carries to the next videos) |
 | R | Video: normal speed; press again for the speed before |
 | 1 / 2 / 3 | All / Images only / Videos only |
@@ -66,6 +69,7 @@ Click the button again, press **Esc**, or use the **✕** button to close it. Th
 Open them with the sliders button in the control bar, or right-click the toolbar icon → **Options**.
 
 - Seconds per image, and what happens when a video ends (next item or loop).
+- How many seconds **Z** and **X** skip in a video (5 at first).
 - Which filter to start with: all, images only or videos only.
 - The control bar: hidden until you move the mouse or click (the default), or also shown at the start and on key presses.
 - Every key above can be changed. **Download** and **Show this post** have no key until you give them one.
@@ -96,7 +100,8 @@ What the permissions are for:
 - Forums that build their posts with JavaScript after loading (and infinite-scroll forums) aren't supported:
   their pages arrive empty.
 - No shuffle, no YouTube embeds or 4chan sound posts, no zoom.
-- Bunkr albums and pictures, and other video hosts, aren't played.
+- Bunkr albums and pictures, and other video hosts, aren't played. Gofile links inside a thread are passed over:
+  gofile only gives out its files on its own pages.
 - turbo.cr and bunkr change their setup now and then; when they do, their videos may stop playing until the
   extension is updated.
 

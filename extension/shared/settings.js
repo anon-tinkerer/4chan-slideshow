@@ -15,7 +15,7 @@
     volumeUp: 'ArrowUp',
     volumeDown: 'ArrowDown',
     // Same keys as the Video Speed Controller extension, which can't reach the slideshow's videos.
-    back10: 'z',
+    back10: 'z', // these two skip by `skipSeconds`; the names stay, because changed keys are saved under them
     forward10: 'x',
     slower: 's',
     faster: 'd',
@@ -37,8 +37,8 @@
     mute: 'Mute on / off',
     volumeUp: 'Volume up',
     volumeDown: 'Volume down',
-    back10: 'Video: back 10 seconds',
-    forward10: 'Video: forward 10 seconds',
+    back10: 'Video: skip back',
+    forward10: 'Video: skip forward',
     slower: 'Video: slower',
     faster: 'Video: faster',
     normalSpeed: 'Video: normal speed (press again for the speed before)',
@@ -51,6 +51,7 @@
 
   CS.DEFAULT_SETTINGS = {
     imageSeconds: 5, // how long each image stays up
+    skipSeconds: 5, // how far Z / X go back or forward in a video
     videoEnd: 'next', // 'next' or 'loop'
     volume: 1, // 0..1, saved whenever the user changes it on a video
     defaultFilter: 'all', // 'all', 'image' or 'video'

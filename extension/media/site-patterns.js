@@ -67,6 +67,8 @@
     //   nextPage      the next page's address when the site has an unusual "next" control
     //   prevPage      the same for "previous"
     //   loopAtEnd     a thread that keeps growing: at the last item, check it for new posts, then start over at item 1
+    //   listFiles     for sites that aren't threads: the page's files as [{ url, type, name, el }], or null to search the
+    //                 page as usual. Such a page is shown on its own: no next or previous pages are loaded
     sites: [
       {
         name: '4chan',
@@ -106,6 +108,50 @@
         // Board index pages use form buttons for "Next" and "Previous".
         nextPage: (doc) => doc.querySelector('.pagelist .next form[action]')?.getAttribute('action'),
         prevPage: (doc) => doc.querySelector('.pagelist .prev form[action]')?.getAttribute('action'),
+      },
+      {
+        name: 'gofile',
+        hosts: /(^|\.)gofile\.io$/i,
+        // A folder only shows thumbnails; a file's real address appears when its Preview is opened. So the Preview of
+        // every picture and video is opened, read, emptied and closed again in one go, before the browser draws or
+        // loads anything. Files without a Preview button (gofile won't show them) are left out.
+        listFiles: (doc) => {
+          const read = (box, el, name) => {
+            const media = box?.querySelector('video, img');
+            const url = (media?.querySelector('source') || media)?.getAttribute('src');
+            return url ? [{ url, type: media.localName === 'video' ? 'video' : 'image', name: name?.trim() || null, el }] : [];
+          };
+
+          const single = doc.querySelector('#fm-file-preview'); // the page of one file shows it right there
+          if (single) return read(single, single, single.parentElement.querySelector('h1')?.textContent);
+
+          const rows = [...doc.querySelectorAll('.fm-row')];
+          if (!rows.length) return null;
+          const files = rows.filter((row) => row.querySelector('[data-lucide="file-image"], [data-lucide="file-video"]'));
+          const dialogs = () => [...doc.querySelectorAll('[role="dialog"]')];
+          // Each time a Preview opens, gofile redraws every marked icon on the page and hides the scrollbar, which takes
+          // many seconds in a big folder. So the marks are taken off and the scrollbar is hidden once, meanwhile.
+          const icons = [...doc.querySelectorAll('[data-lucide]')].map((el) => [el, el.getAttribute('data-lucide')]);
+          icons.forEach(([el]) => el.removeAttribute('data-lucide'));
+          const html = doc.documentElement;
+          const style = html.getAttribute('style');
+          html.style.setProperty('overflow', 'hidden', 'important');
+          try {
+            return files.flatMap((row) => {
+              const open = new Set(dialogs());
+              row.querySelector('[data-action="preview"]')?.click();
+              const dialog = dialogs().find((el) => !open.has(el));
+              const file = read(dialog?.querySelector('[data-body]'), row, row.querySelector('p')?.textContent);
+              dialog?.querySelectorAll('[data-body] :is(video, img, source)').forEach((el) => el.removeAttribute('src'));
+              dialog?.querySelector('[data-close]')?.click();
+              return file;
+            });
+          } finally {
+            icons.forEach(([el, name]) => el.setAttribute('data-lucide', name));
+            if (style === null) html.removeAttribute('style');
+            else html.setAttribute('style', style);
+          }
+        },
       },
     ],
 
